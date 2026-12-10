@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>壓力會說話：結合壓力感測與人工智慧的適應性床墊設計</title>
+<meta name="description" content="壓力會說話：結合壓力感測與人工智慧的適應性床墊設計（智能健康護理床）。以壓力感測與深度學習驅動活塞，在力度上限內自動舒緩微血管壓迫、降低褥瘡發生機率。臺北市立建國高級中等學校專題研究報告。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#172554;
+    --blue-700:#1D4ED8;
+    --blue-500:#3B82F6;
+    --blue-300:#93C5FD;
+    --blue-100:#DBEAFE;
+    --blue-50:#EFF6FF;
+    --green-700:#15803D;
+    --green-600:#16A34A;
+    --green-500:#22C55E;
+    --green-100:#DCFCE7;
+    --green-50:#F0FDF4;
+    --ink:#0F172A;
+    --muted:#475569;
+    --line:#E2E8F0;
+    --bg:#FFFFFF;
+    --radius:14px;
+    --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue-700)}
+  h1,h2,h3,h4{line-height:1.25;margin:0}
+  p{margin:0 0 1em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.3) blur(8px);border-bottom:1.5px solid var(--blue-100)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  .brand svg{width:40px;height:28px;display:block;flex:none}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.1}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .nav nav{display:flex;gap:2px}
+  .nav nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:8px 11px;border-radius:999px;transition:background .2s,color .2s;white-space:nowrap}
+  .nav nav a:hover{background:var(--blue-50);color:var(--blue-700)}
+  @media (max-width:900px){.nav nav{display:none}}
+  .lang{display:inline-flex;border:1.5px solid var(--blue-300);border-radius:999px;padding:3px;background:#fff;flex:none}
+  .lang button{border:0;background:transparent;color:var(--blue-700);font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;line-height:1.2;letter-spacing:.04em;transition:background .18s,color .18s}
+  .lang button.on{background:var(--blue-700);color:#fff}
+  .lang button:not(.on):hover{background:var(--blue-50)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:80px 0 56px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue-700);font-weight:700;font-size:13px;letter-spacing:.08em;margin-bottom:18px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--blue-700);border-radius:2px;flex:none}
+  .hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900;letter-spacing:.01em;color:var(--blue-900)}
+  .hero h1 .sub{display:block;font-size:clamp(17px,2.2vw,24px);font-weight:500;color:var(--blue-500);letter-spacing:.03em;margin-top:10px;line-height:1.45}
+  .alt-title{font-size:15px;color:var(--blue-500);letter-spacing:.02em;margin:14px 0 0;max-width:60ch;line-height:1.6}
+  .lead{font-size:17px;color:var(--muted);margin:22px 0 24px;max-width:58ch}
+  .keywords{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;margin:0 0 30px;font-size:14px;color:var(--muted)}
+  .kw-label{font-size:12px;letter-spacing:.14em;color:var(--blue-500);font-weight:700;margin-right:14px}
+  .keywords span:not(.kw-label) + span::before{content:"";display:inline-block;width:1px;height:12px;background:var(--line);margin:0 12px;vertical-align:-1px}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--green-600);color:#fff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(22,163,74,.25);transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);background:var(--green-700);box-shadow:0 12px 28px rgba(22,163,74,.3)}
+  .btn.ghost{background:#fff;color:var(--blue-700);border:1.5px solid var(--blue-300);box-shadow:none;margin-left:10px}
+  .btn.ghost:hover{background:var(--blue-50)}
+  .author{margin-top:26px;padding-top:18px;border-top:1.5px solid var(--line);display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .author b{display:block;color:var(--blue-900);font-size:15px}
+  .hero-art{position:relative}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .hero-note{position:absolute;left:0;top:-4px;background:#fff;border:1.5px solid var(--blue-100);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted);box-shadow:0 10px 30px rgba(29,78,216,.08)}
+  .hero-note b{color:var(--green-700)}
+  @media (max-width:900px){.hero-note{position:static;display:inline-block;margin-top:10px}}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0}
+  section + section{border-top:1.5px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;color:var(--blue-900);position:relative;padding-left:18px}
+  .sec-head h2::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:5px;border-radius:3px;background:var(--green-500)}
+  .sec-head h2 small{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-500);font-weight:700;margin-bottom:6px}
+  .sec-head p{color:var(--muted);max-width:52ch;margin:0}
+
+  /* ---------- demo ---------- */
+  #demo{background:linear-gradient(180deg,#fff 0%,var(--blue-50) 100%)}
+  .demo{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);gap:28px;align-items:start}
+  @media (max-width:980px){.demo{grid-template-columns:1fr}}
+  .stage{background:#fff;border:1.5px solid var(--blue-100);border-radius:var(--radius);padding:18px 18px 12px;box-shadow:0 20px 50px rgba(29,78,216,.07);position:relative}
+  .stage-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--blue-700);vertical-align:middle;margin-right:6px;border-radius:2px}
+  .legend i.body{border-top:2px solid var(--blue-500)}
+  .legend i.glow{border:0;width:12px;height:12px;border-radius:50%;background:var(--green-500);box-shadow:0 0 0 4px var(--green-100)}
+  .legend i.sensor{border:0;width:14px;height:6px;border-radius:2px;background:var(--blue-300)}
+  .switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:500;user-select:none}
+  .switch input{appearance:none;width:44px;height:24px;border-radius:999px;background:#CBD5E1;position:relative;outline:none;cursor:pointer;transition:background .2s;margin:0;flex:none}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .switch input:checked{background:var(--green-500)}
+  .switch input:checked::after{left:23px}
+  #bedSvg{width:100%;height:auto;display:block}
+  .hit{fill:#000;fill-opacity:0;cursor:pointer;stroke:transparent;stroke-width:1.5;transition:stroke .15s}
+  .hit:hover{stroke:var(--blue-500);stroke-dasharray:5 4}
+  .hit.locked{cursor:default}
+  .hit.locked:hover{stroke:transparent}
+  .readout-title{font-size:12px;color:var(--muted);margin:10px 4px 0;display:flex;justify-content:space-between;gap:10px}
+  .readout-title b{color:var(--blue-900);font-weight:700}
+  .readout{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:6px 4px 0;align-items:end;position:relative}
+  .readout .cell{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#94A3B8}
+  .readout .bar{width:100%;height:40px;border:1.5px solid var(--blue-100);border-radius:4px;position:relative;overflow:hidden;background:#fff}
+  .readout .bar b{position:absolute;left:0;right:0;bottom:0;height:0%;background:var(--blue-300);transition:background .2s}
+  .readout.pressure .bar b{background:var(--blue-500)}
+  .readout.pressure .cell.hot .bar{border-color:var(--green-500)}
+  .readout.pressure .cell.hot .bar b{background:var(--green-500)}
+  .readout.stroke .cell.on .bar{border-color:var(--green-500)}
+  .readout.stroke .cell.on .bar b{background:var(--green-500)}
+  .readout .thr{position:absolute;left:0;right:0;border-top:2px dashed var(--green-600);pointer-events:none;z-index:1}
+  .readout .thr span{position:absolute;right:0;top:-18px;font-size:10px;color:var(--green-700);background:#fff;padding:0 4px;border-radius:3px}
+  .readout .cell span{line-height:1}
+
+  .panel{background:#fff;border:1.5px solid var(--blue-100);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 50px rgba(29,78,216,.07)}
+  .panel h3{font-size:15px;font-weight:700;color:var(--blue-900);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .panel h3 .num{width:22px;height:22px;border-radius:50%;background:var(--blue-700);color:#fff;font-size:12px;display:inline-grid;place-items:center;flex:none}
+  .mode-box{border:1.5px solid var(--green-100);background:var(--green-50);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+  .mode-box .switch{font-weight:700;color:var(--green-700)}
+  .mode-box small{color:var(--muted);font-size:12.5px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--blue-300);background:#fff;color:var(--blue-700);border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .18s;line-height:1.2}
+  .chip:hover{background:var(--blue-50)}
+  .chip.active{background:var(--green-500);border-color:var(--green-500);color:#fff;box-shadow:0 0 0 4px var(--green-100)}
+  .chip:disabled{cursor:not-allowed;opacity:.6}
+  .chip.active:disabled{opacity:1}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .mini{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .mini:hover{border-color:var(--blue-300);color:var(--blue-700)}
+  .mini.green{border-color:var(--green-500);color:var(--green-700);background:var(--green-50)}
+  .mini:disabled{opacity:.5;cursor:not-allowed}
+  .slider{display:grid;grid-template-columns:84px 1fr 46px;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .slider + .slider{margin-top:8px}
+  .slider input{width:100%;accent-color:var(--green-600)}
+  .slider output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .status{background:var(--blue-50);border-left:4px solid var(--blue-700);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--ink);min-height:86px}
+  .status.on{background:var(--green-50);border-left-color:var(--green-500)}
+  .status b{color:var(--green-700)}
+  .status .tip{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1.5px solid var(--blue-100);border-radius:12px;padding:18px;position:relative}
+  .step .n{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--blue-500)}
+  .step h4{margin:6px 0 6px;font-size:16px;color:var(--blue-900)}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .step::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--blue-300);font-size:18px}
+  .step:last-child::after{display:none}
+  @media (max-width:900px){.step::after{display:none}}
+
+  /* ---------- generic cards ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  @media (max-width:860px){.two{grid-template-columns:1fr}}
+  .card{background:#fff;border:1.5px solid var(--blue-100);border-radius:var(--radius);padding:26px}
+  .card h3{font-size:18px;color:var(--blue-900);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .card h3 svg{width:28px;height:28px;flex:none}
+  .card p{color:var(--muted);font-size:15px;margin:0}
+  .card p + p{margin-top:10px}
+  .callout{grid-column:1/-1;background:var(--green-50);border:1.5px solid var(--green-100);border-radius:var(--radius);padding:22px 26px;display:flex;gap:18px;align-items:center}
+  .callout .q{font-size:30px;color:var(--green-500);line-height:1;flex:none}
+  .callout p{margin:0;color:var(--green-700);font-weight:500}
+
+  /* ---------- origin timeline ---------- */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:10px}
+  @media (max-width:900px){.timeline{grid-template-columns:repeat(2,1fr);gap:24px}}
+  @media (max-width:560px){.timeline{grid-template-columns:1fr}}
+  .timeline::before{content:"";position:absolute;left:4%;right:4%;top:22px;border-top:2px dashed var(--blue-300)}
+  @media (max-width:900px){.timeline::before{display:none}}
+  .ms{padding:0 16px;text-align:center;position:relative}
+  .ms .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:2.5px solid var(--blue-700);display:grid;place-items:center;margin:0 auto 14px;color:var(--blue-700);position:relative;z-index:1;font-weight:900;font-size:14px}
+  .ms .dot.green{border-color:var(--green-600);color:var(--green-700);background:var(--green-50)}
+  .ms .when{font-size:12px;letter-spacing:.1em;color:var(--blue-500);font-weight:700}
+  .ms h3{font-size:16px;color:var(--blue-900);margin:4px 0 6px}
+  .ms p{font-size:14px;color:var(--muted);margin:0}
+
+  /* ---------- architecture flowchart ---------- */
+  .flowwrap{background:#fff;border:1.5px solid var(--blue-100);border-radius:var(--radius);padding:18px;overflow-x:auto;box-shadow:0 20px 50px rgba(29,78,216,.06)}
+  .flowwrap svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--font)}
+
+  /* ---------- method ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+  .method{border:1.5px solid var(--blue-100);border-radius:var(--radius);padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px}
+  .method .k{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--blue-500)}
+  .method h3{font-size:18px;color:var(--blue-900)}
+  .method ol{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
+  .method ol li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;color:var(--muted);align-items:start}
+  .method ol li i{width:24px;height:24px;border-radius:50%;background:var(--green-100);color:var(--green-700);font-style:normal;font-weight:700;font-size:12px;display:grid;place-items:center;margin-top:2px}
+  .method .out{margin-top:auto;border-top:1.5px dashed var(--line);padding-top:12px;font-size:13.5px;color:var(--green-700);font-weight:500}
+  .method .out::before{content:"→ ";color:var(--green-500)}
+
+  /* ---------- discussion ---------- */
+  .disc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:860px){.disc{grid-template-columns:1fr}}
+  .refs{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:ref}
+  .refs li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:14.5px;color:var(--muted);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+  .refs li::before{counter-increment:ref;content:counter(ref);width:26px;height:26px;border-radius:50%;background:var(--blue-700);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+  .refs a{word-break:break-all;font-size:13px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1.5px solid var(--blue-100);padding:36px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer b{color:var(--blue-900)}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 28" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 20h34M5 20v5M35 20v5M4 8v12M36 12v8"/>
+        <path d="M9 20v-5M15 20v-9M21 20v-7M27 20v-4M33 20v-6"/>
+        <circle cx="15" cy="9.5" r="2.2" fill="#22C55E" stroke="#22C55E"/>
+      </svg>
+      <span><span data-i18n="brand">壓力會說話</span><small data-i18n="brand_sub">When Pressure Speaks</small></span>
+    </a>
+    <div class="nav-right">
+      <nav>
+        <a href="#demo" data-i18n="nav_demo">互動示意</a>
+        <a href="#origin" data-i18n="nav_origin">研究緣起</a>
+        <a href="#arch" data-i18n="nav_arch">系統架構</a>
+        <a href="#method" data-i18n="nav_method">研究方法</a>
+        <a href="#discussion" data-i18n="nav_disc">討論與展望</a>
+        <a href="#refs" data-i18n="nav_refs">參考文獻</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" class="on">繁中</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">臺北市 115 學年度 STEAM 及新科技教育學生國際見學團 ・ 專題研究報告</div>
+      <h1><span data-i18n="h1">壓力會說話</span><span class="sub" data-i18n="h1_sub">結合壓力感測與人工智慧的適應性床墊設計</span></h1>
+      <p class="alt-title" data-i18n="h1_alt">When Pressure Speaks: Designing an AI-Driven Adaptive Mattress Using Pressure Sensing ・ 智能健康護理床 Smart Health Care Bed</p>
+      <p class="lead" data-i18n="lead">在原有「偵測壓力、驅動活塞」的概念上導入 AI：由壓力感測器讀取病人身體的受力分佈，深度學習模型決定每支活塞的力度分配，並以受試者可接受的力度為上限自動運作，舒緩長期臥床造成的微血管壓迫。</p>
+      <p class="keywords"><span class="kw-label" data-i18n="kw_label">關鍵字</span><span data-i18n="tag1">壓力感測</span><span data-i18n="tag2">深度學習</span><span data-i18n="tag3">力度上限控制</span><span data-i18n="tag4">褥瘡預防</span></p>
+      <a class="btn" href="#demo"><span data-i18n="cta1">試試互動示意</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+      <a class="btn ghost" href="#arch" data-i18n="cta2">看系統架構</a>
+      <div class="author">
+        <div><span data-i18n="author_label">研究學生</span><b>沈千栩 Cian-syu Shen</b></div>
+        <div><span data-i18n="school_label">學校</span><b data-i18n="school">臺北市立建國高級中等學校</b></div>
+        <div><span data-i18n="date_label">日期</span><b data-i18n="date">中華民國 115 年 10 月</b></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 300" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g stroke="#DBEAFE" stroke-width="1">
+          <path d="M20 40H500M20 90H500M20 140H500M20 190H500M20 240H500"/>
+          <path d="M70 20V280M150 20V280M230 20V280M310 20V280M390 20V280M470 20V280"/>
+        </g>
+        <path d="M60 110V230M460 150V230"/>
+        <path d="M50 110H70M450 150H470"/>
+        <path d="M60 230H460"/>
+        <path d="M75 230v30M445 230v30"/>
+        <circle cx="75" cy="268" r="6"/><circle cx="445" cy="268" r="6"/>
+        <g id="heroCyl"></g>
+        <g font-family="Noto Sans TC, sans-serif" stroke="none" font-size="12" font-weight="700">
+          <text id="heroS1" x="252" y="86" text-anchor="middle" fill="#1D4ED8" data-i18n="hero_s1">① 按壓</text>
+          <text id="heroS2" x="326" y="170" fill="#15803D" data-i18n="hero_s2">② 感測</text>
+          <text id="heroS3" x="250" y="254" text-anchor="middle" fill="#15803D" data-i18n="hero_s3">③ 回饋推力</text>
+        </g>
+        <g font-family="Noto Sans TC, sans-serif" stroke="none" fill="#64748B" font-size="12">
+          <text x="60" y="296" data-i18n="head_side">頭側</text>
+          <text x="440" y="296" data-i18n="foot_side">腳側</text>
+        </g>
+      </svg>
+      <div class="hero-note" data-i18n-html="hero_note">側視示意 ・ 手掌按壓 → 感測器偵測（<b>綠色</b>）→ 活塞回饋推力（箭頭）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>Interactive</small><span data-i18n="demo_h2">互動示意：感測、判斷、推移</span></h2>
+      <p data-i18n="demo_p">開啟「AI 自動偵測」，系統依壓力分佈找出受壓過高的部位並驅動活塞；關閉後可手動點選人形上循環不良的部位。活塞行程受「力度上限」限制。</p>
+    </div>
+
+    <div class="demo">
+      <div class="stage">
+        <div class="stage-top">
+          <div class="legend">
+            <span><i></i><span data-i18n="lg_bed">床體／活塞</span></span>
+            <span><i class="sensor"></i><span data-i18n="lg_sensor">壓力感測層</span></span>
+            <span><i class="body"></i><span data-i18n="lg_body">示意人形</span></span>
+            <span><i class="glow"></i><span data-i18n="lg_glow">受壓過高／循環不良部位</span></span>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggleFigure" checked><span data-i18n="show_figure">顯示示意人形</span></label>
+        </div>
+
+        <svg id="bedSvg" viewBox="0 70 1000 364" role="img" aria-label="智能健康護理床側視互動示意圖">
+          <defs>
+            <filter id="glowBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+            <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#EFF6FF" stroke-width="1"/></pattern>
+          </defs>
+          <rect x="0" y="60" width="1000" height="380" fill="url(#grid)"/>
+          <g id="frame" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <!-- far-side head rail (behind the mattress) -->
+            <g stroke="#BFDBFE" stroke-width="2.5"><path d="M165 206H470"/><path d="M176 206V262M250 206V262M324 206V262M398 206V262M460 206V262"/></g>
+            <!-- IV pole -->
+            <path d="M116 150V100" stroke-width="2.5"/><path d="M103 100H129" stroke-width="2.5"/><path d="M103 100v7M129 100v7" stroke-width="2"/>
+            <!-- head & foot boards -->
+            <rect x="102" y="150" width="30" height="158" rx="7" fill="#fff"/>
+            <rect x="868" y="196" width="30" height="112" rx="7" fill="#fff"/>
+            <rect x="877" y="214" width="12" height="26" rx="2.5" stroke-width="2"/>
+            <!-- actuator housing -->
+            <rect x="140" y="304" width="720" height="54" rx="8" fill="#fff"/>
+            <!-- hi-lo columns, chassis, casters -->
+            <rect x="203" y="358" width="14" height="34" rx="3" fill="#fff"/><rect x="783" y="358" width="14" height="34" rx="3" fill="#fff"/>
+            <path d="M172 392H828" stroke-width="4"/>
+            <path d="M186 392v6M814 392v6"/>
+            <circle cx="186" cy="407" r="9" fill="#fff"/><circle cx="814" cy="407" r="9" fill="#fff"/>
+            <path d="M826 402l12-7" stroke-width="3"/>
+          </g>
+          <g id="gPistons"></g>
+          <g id="gSlats"></g>
+          <g id="gMattress"></g>
+          <g id="gSensors"></g>
+          <g id="gGlowBack" filter="url(#glowBlur)"></g>
+          <g id="gBody"></g>
+          <g id="gLabels" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" fill="#15803D" text-anchor="middle"></g>
+          <g id="gHits"></g>
+          <g font-family="Noto Sans TC, sans-serif" font-size="12" fill="#64748B">
+            <text x="104" y="430" data-i18n="head_side">頭側</text>
+            <text x="872" y="430" data-i18n="foot_side">腳側</text>
+            <text x="500" y="430" text-anchor="middle" fill="#94A3B8" data-i18n="svg_caption">壓力感測器 × 14 ・ 電動活塞 × 14（示意）・ 側視圖</text>
+          </g>
+        </svg>
+
+        <div class="readout-title"><span><b data-i18n="ro_pressure">壓力感測器讀值</b> <span data-i18n="ro_pressure_sub">（以空床為基準值，相對 %）</span></span><span data-i18n="ro_dir">頭側 → 腳側</span></div>
+        <div class="readout pressure" id="readoutP"><div class="thr" id="thrLine"><span id="thrLabel"></span></div></div>
+        <div class="readout-title"><span><b data-i18n="ro_stroke">活塞行程</b> <span data-i18n="ro_stroke_sub">（受力度上限限制）</span></span><span data-i18n="ro_driven">綠色＝正在驅動</span></div>
+        <div class="readout stroke" id="readoutS"></div>
+      </div>
+
+      <aside class="panel">
+        <div>
+          <h3><span class="num">1</span><span data-i18n="p1">偵測模式</span></h3>
+          <div class="mode-box">
+            <label class="switch"><input type="checkbox" id="toggleAI" checked><span data-i18n="ai_switch">AI 自動偵測（依壓力分佈）</span></label>
+            <small data-i18n="ai_help">感測器讀值超過閾值的部位會自動標示並驅動活塞；受壓舒緩後自動停止，再轉向下一個部位。</small>
+          </div>
+        </div>
+        <div>
+          <h3><span class="num">2</span><span data-i18n="p2">手動選取部位</span></h3>
+          <div class="chips" id="zoneChips"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="mini green" id="presetBtn" data-i18n="preset">常見壓瘡好發部位</button>
+            <button class="mini" id="clearBtn" data-i18n="clear">清除選取</button>
+          </div>
+        </div>
+        <div>
+          <h3><span class="num">3</span><span data-i18n="p3">控制參數</span></h3>
+          <div class="slider"><span data-i18n="sl_force">力度上限</span><input type="range" id="force" min="30" max="100" step="5" value="70"><output id="forceOut">70%</output></div>
+          <div class="slider"><span data-i18n="sl_thr">壓力閾值</span><input type="range" id="thr" min="40" max="90" step="5" value="65"><output id="thrOut">65%</output></div>
+          <div class="slider"><span data-i18n="sl_speed">速度</span><input type="range" id="speed" min="0.3" max="2" step="0.1" value="1"><output id="speedOut">1.0×</output></div>
+        </div>
+        <div>
+          <h3><span class="num">4</span><span data-i18n="p4">系統狀態</span></h3>
+          <div class="status" id="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><h4 data-i18n="st1_h">感測壓力分佈</h4><p data-i18n="st1_p">床面下的壓力感測器讀取身體各部位的受力，以沒人在床上時為基準值。</p></div>
+      <div class="step"><div class="n">STEP 2</div><h4 data-i18n="st2_h">深度學習判斷</h4><p data-i18n="st2_p">模型依壓力分佈與姿勢，決定該由哪些活塞動作、力度如何分配。</p></div>
+      <div class="step"><div class="n">STEP 3</div><h4 data-i18n="st3_h">在力度上限內驅動活塞</h4><p data-i18n="st3_p">活塞依序升降推移身體，力度不超過受試者可接受的上限。</p></div>
+      <div class="step"><div class="n">STEP 4</div><h4 data-i18n="st4_h">舒緩壓迫、持續回饋</h4><p data-i18n="st4_p">受壓部位的微血管壓迫得到舒緩，感測器持續回傳讀值，形成閉環控制。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORIGIN ============ -->
+<section id="origin">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>Motivation</small><span data-i18n="org_h2">研究緣起與目的</span></h2>
+      <p data-i18n="org_p">從國中的頂桿原型，到高中導入 AI 的壓力分析——一個構想的延續。</p>
+    </div>
+    <div class="timeline">
+      <div class="ms"><div class="dot">1</div><div class="when" data-i18n="tl1_when">國中</div><h3 data-i18n="tl1_h">智能健康護理床原型</h3><p data-i18n="tl1_p">於桃園市立會稽國中完成專題：床面下排列可程式控制的頂桿，局部升降推移身體，預防褥瘡。</p></div>
+      <div class="ms"><div class="dot">2</div><div class="when" data-i18n="tl2_when">即時 QA</div><h3 data-i18n="tl2_h">提出結合 AI 的構想</h3><p data-i18n="tl2_p">在報告的即時問答中，提出以 AI 觀測病人壓力狀況、自動決定活塞動作的想法。</p></div>
+      <div class="ms"><div class="dot green">3</div><div class="when" data-i18n="tl3_when">高中・本研究</div><h3 data-i18n="tl3_h">壓力感測 ＋ 深度學習</h3><p data-i18n="tl3_p">梯度下降法的應用已相當成熟，足以實現當時的願景：導入 AI 進行自動化受力分析，並控制力度上下限。</p></div>
+      <div class="ms"><div class="dot">4</div><div class="when" data-i18n="tl4_when">展望</div><h3 data-i18n="tl4_h">LLM／VLM 解讀壓力圖</h3><p data-i18n="tl4_p">以大語言模型與視覺語言模型讀取壓力分佈圖、分析後將建議回饋給使用者。</p></div>
+    </div>
+    <div class="two" style="margin-top:36px">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span data-i18n="goal_h">研究目的</span></h3>
+        <p data-i18n="goal_p">在原有「偵測壓力、驅動活塞」的概念下導入 AI，並控制力度上下限，進行自動化受力分析；藉此舒緩躺在病床上病人的微血管壓迫現象，進而降低褥瘡發生的機率。</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><circle cx="8" cy="7" r="2"/></svg><span data-i18n="why_h">為什麼是褥瘡</span></h3>
+        <p data-i18n="why_p">長期臥床者的身體長時間壓在固定部位，微血管受壓、血流不足，組織便可能受損形成褥瘡（壓瘡）。若能即時偵測壓力分佈並主動重新分配，就能從源頭降低風險。</p>
+      </div>
+      <div class="callout">
+        <div class="q">“</div>
+        <p data-i18n="callout">國中時只能讓頂桿「照程式動」；現在深度學習能依每個人的壓力分佈，自動且客製化地決定活塞該怎麼動、動多大力。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="arch">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>System &amp; Equipment</small><span data-i18n="arch_h2">系統架構與研究設備</span></h2>
+      <p data-i18n="arch_p">以流程圖呈現每項設備在系統中的角色：床體感測與驅動、樹莓派邊緣控制、筆電訓練與分析，以及資料如何在它們之間流動並形成閉環。</p>
+    </div>
+    <div class="flowwrap">
+      <svg id="flowSvg" viewBox="0 0 1000 1010" role="img" aria-label="系統架構流程圖"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>Method</small><span data-i18n="m_h2">研究過程與方法</span></h2>
+      <p data-i18n="m_p">三個階段：先讓模型學會看壓力分佈，再定出安全的力度範圍，最後進入臨床場域驗證。</p>
+    </div>
+    <div class="grid3">
+      <div class="method">
+        <div class="k" data-i18n="m1_k">階段一</div>
+        <h3 data-i18n="m1_h">觀察壓力分佈，決定活塞運作模式</h3>
+        <ol>
+          <li><i>1</i><span data-i18n="m1_1">以沒有人在床上時的讀值作為壓力基準值。</span></li>
+          <li><i>2</i><span data-i18n="m1_2">先不啟用活塞，請健全的志願者平躺、側躺及以各種姿勢活動，記錄運動狀況與壓力變化的關係。</span></li>
+          <li><i>3</i><span data-i18n="m1_3">整理資料後，以深度學習（Deep Learning）訓練模型，決定活塞該如何分配力度。</span></li>
+        </ol>
+        <div class="out" data-i18n="m1_out">產出：能依壓力分佈輸出活塞力度的模型</div>
+      </div>
+      <div class="method">
+        <div class="k" data-i18n="m2_k">階段二</div>
+        <h3 data-i18n="m2_h">控制力度範圍</h3>
+        <ol>
+          <li><i>1</i><span data-i18n="m2_1">請前一階段的受試者實際使用病床。</span></li>
+          <li><i>2</i><span data-i18n="m2_2">一步步加大活塞力度，直到受試者出現不自然的感受。</span></li>
+          <li><i>3</i><span data-i18n="m2_3">取所有受試者中的最小值，作為系統的力度上限。</span></li>
+        </ol>
+        <div class="out" data-i18n="m2_out">產出：所有人都能接受的安全力度上限</div>
+      </div>
+      <div class="method">
+        <div class="k" data-i18n="m3_k">階段三</div>
+        <h3 data-i18n="m3_h">與醫院合作驗證</h3>
+        <ol>
+          <li><i>1</i><span data-i18n="m3_1">透過與醫院合作，收集普通病床的使用數據作為對照。</span></li>
+          <li><i>2</i><span data-i18n="m3_2">徵求志願病人作為實驗組，觀察褥瘡發生機率與病人的受試體驗。</span></li>
+          <li><i>3</i><span data-i18n="m3_3">記錄實際維持運作時是否有困難之處，作為改進依據。</span></li>
+        </ol>
+        <div class="out" data-i18n="m3_out">產出：褥瘡發生率比較、使用體驗與維運問題清單</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISCUSSION ============ -->
+<section id="discussion">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>Discussion</small><span data-i18n="d_h2">討論、結論與展望</span></h2>
+      <p data-i18n="d_p">自動、客製化的病床調整，以及下一步：讓模型「看懂」壓力分佈圖。</p>
+    </div>
+    <div class="disc">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="d1_h">結論</span></h3>
+        <p data-i18n="d1_p">本研究旨在結合深度學習，自動且客製化地調整病床，以降低褥瘡發生機率、減緩病人痛苦。相較於固定程式控制，模型能依每位病人的壓力分佈與姿勢，決定活塞的動作與力度，並受力度上限保護。</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="d2_h">展望：LLM 與 VLM</span></h3>
+        <p data-i18n="d2_p">大語言模型（LLM）與視覺語言模型（VLM）愈發成熟，可引入這些技術協助相關程式開發，並讀取系統生成的壓力分佈圖進行分析，再將相關建議回饋給使用者與照護者。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="refs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>References</small><span data-i18n="r_h2">參考文獻</span></h2>
+    </div>
+    <ol class="refs">
+      <li><div>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <i>Deep learning</i>. MIT Press. <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">https://www.deeplearningbook.org/</a></div></li>
+      <li><div>Zhou, J. P. (2022). <i>An IoT-based pressure injury prevention system</i> [Master's thesis, Massachusetts Institute of Technology]. <a href="https://hdl.handle.net/1721.1/145114" target="_blank" rel="noopener">https://hdl.handle.net/1721.1/145114</a></div></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div data-i18n-html="foot1"><b>壓力會說話：結合壓力感測與人工智慧的適應性床墊設計</b> ・ 臺北市 115 學年度 STEAM 及新科技教育學生國際見學團專題研究報告</div>
+    <div data-i18n-html="foot2">沈千栩 Cian-syu Shen ・ 臺北市立建國高級中等學校 ・ 中華民國 115 年 10 月</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  // =====================================================================
+  // i18n
+  // =====================================================================
+  const T = {
+    brand:      ['壓力會說話', 'When Pressure Speaks'],
+    brand_sub:  ['When Pressure Speaks', '壓力會說話'],
+    nav_demo:   ['互動示意', 'Demo'],
+    nav_origin: ['研究緣起', 'Motivation'],
+    nav_arch:   ['系統架構', 'System'],
+    nav_method: ['研究方法', 'Method'],
+    nav_disc:   ['討論與展望', 'Discussion'],
+    nav_refs:   ['參考文獻', 'References'],
+
+    eyebrow: ['臺北市 115 學年度 STEAM 及新科技教育學生國際見學團 ・ 專題研究報告',
+              'Taipei City STEAM & Emerging-Technology Education International Study Tour, AY 2026 · Research Project Report'],
+    h1:      ['壓力會說話', 'When Pressure Speaks'],
+    h1_sub:  ['結合壓力感測與人工智慧的適應性床墊設計', 'Designing an AI-Driven Adaptive Mattress Using Pressure Sensing'],
+    h1_alt:  ['When Pressure Speaks: Designing an AI-Driven Adaptive Mattress Using Pressure Sensing ・ 智能健康護理床 Smart Health Care Bed',
+              '壓力會說話：結合壓力感測與人工智慧的適應性床墊設計 · Smart Health Care Bed 智能健康護理床'],
+    lead:    ['在原有「偵測壓力、驅動活塞」的概念上導入 AI：由壓力感測器讀取病人身體的受力分佈，深度學習模型決定每支活塞的力度分配，並以受試者可接受的力度為上限自動運作，舒緩長期臥床造成的微血管壓迫。',
+              'Building on the original idea of sensing pressure to drive pistons, this project adds AI: pressure sensors read the force distribution of the body, a deep-learning model decides how much force each piston applies, and the system runs automatically within a force limit that test subjects found comfortable — relieving the capillary compression caused by long-term bed rest.'],
+    kw_label: ['關鍵字', 'KEYWORDS'],
+    tag1: ['壓力感測', 'Pressure sensing'],
+    tag2: ['深度學習', 'Deep learning'],
+    tag3: ['力度上限控制', 'Force-limit control'],
+    tag4: ['褥瘡預防', 'Pressure-sore prevention'],
+    cta1: ['試試互動示意', 'Try the interactive demo'],
+    cta2: ['看系統架構', 'See the system'],
+    author_label: ['研究學生', 'Student researcher'],
+    school_label: ['學校', 'School'],
+    school:       ['臺北市立建國高級中等學校', 'Taipei Municipal Chien Kuo High School'],
+    date_label:   ['日期', 'Date'],
+    date:         ['中華民國 115 年 10 月', 'October 2026'],
+    head_side: ['頭側', 'Head'],
+    foot_side: ['腳側', 'Feet'],
+    hero_note: ['側視示意 ・ 手掌按壓 → 感測器偵測（<b>綠色</b>）→ 活塞回饋推力（箭頭）',
+                'Side view · a hand presses → sensors detect (<b>green</b>) → pistons push back (arrows)'],
+    hero_s1: ['① 按壓', '① Press'],
+    hero_s2: ['② 感測', '② Sense'],
+    hero_s3: ['③ 回饋推力', '③ Respond'],
+
+    demo_h2: ['互動示意：感測、判斷、推移', 'Interactive demo: sense, decide, shift'],
+    demo_p:  ['開啟「AI 自動偵測」，系統依壓力分佈找出受壓過高的部位並驅動活塞；關閉後可手動點選人形上循環不良的部位。活塞行程受「力度上限」限制。',
+              'With “AI auto-detect” on, the system finds over-pressured areas from the pressure map and drives the pistons; switch it off to click areas of poor circulation on the figure yourself. Piston stroke is capped by the force limit.'],
+    lg_bed:    ['床體／活塞', 'Bed / pistons'],
+    lg_sensor: ['壓力感測層', 'Pressure-sensor layer'],
+    lg_body:   ['示意人形', 'Figure'],
+    lg_glow:   ['受壓過高／循環不良部位', 'Over-pressured / poor-circulation area'],
+    show_figure: ['顯示示意人形', 'Show figure'],
+    svg_caption: ['壓力感測器 × 14 ・ 電動活塞 × 14（示意）・ 側視圖', '14 pressure sensors · 14 electric pistons (schematic) · side view'],
+    ro_pressure:     ['壓力感測器讀值', 'Pressure-sensor readings'],
+    ro_pressure_sub: ['（以空床為基準值，相對 %）', '(relative %, empty bed = 0)'],
+    ro_dir:    ['頭側 → 腳側', 'Head → Feet'],
+    ro_stroke: ['活塞行程', 'Piston stroke'],
+    ro_stroke_sub: ['（受力度上限限制）', '(capped by force limit)'],
+    ro_driven: ['綠色＝正在驅動', 'green = driving'],
+    thr_label: ['閾值', 'threshold'],
+    p1: ['偵測模式', 'Detection mode'],
+    ai_switch: ['AI 自動偵測（依壓力分佈）', 'AI auto-detect (from pressure map)'],
+    ai_help:   ['感測器讀值超過閾值的部位會自動標示並驅動活塞；受壓舒緩後自動停止，再轉向下一個部位。',
+                'Areas whose sensor readings exceed the threshold are flagged and treated automatically; once relieved, the system stops and moves on to the next area.'],
+    p2: ['手動選取部位', 'Manual selection'],
+    preset: ['常見壓瘡好發部位', 'Common pressure-sore sites'],
+    clear:  ['清除選取', 'Clear'],
+    p3: ['控制參數', 'Control parameters'],
+    sl_force: ['力度上限', 'Force limit'],
+    sl_thr:   ['壓力閾值', 'Threshold'],
+    sl_speed: ['速度', 'Speed'],
+    p4: ['系統狀態', 'System status'],
+    st1_h: ['感測壓力分佈', 'Sense the pressure map'],
+    st1_p: ['床面下的壓力感測器讀取身體各部位的受力，以沒人在床上時為基準值。', 'Sensors beneath the surface read the force under each part of the body, using the empty bed as the baseline.'],
+    st2_h: ['深度學習判斷', 'Deep-learning decision'],
+    st2_p: ['模型依壓力分佈與姿勢，決定該由哪些活塞動作、力度如何分配。', 'From the pressure map and posture, the model decides which pistons move and how force is distributed.'],
+    st3_h: ['在力度上限內驅動活塞', 'Drive pistons within the limit'],
+    st3_p: ['活塞依序升降推移身體，力度不超過受試者可接受的上限。', 'Pistons rise and fall in sequence to shift the body, never exceeding the force limit subjects found acceptable.'],
+    st4_h: ['舒緩壓迫、持續回饋', 'Relieve and feed back'],
+    st4_p: ['受壓部位的微血管壓迫得到舒緩，感測器持續回傳讀值，形成閉環控制。', 'Capillary compression is relieved while sensors keep reporting, closing the control loop.'],
+
+    org_h2: ['研究緣起與目的', 'Motivation and objective'],
+    org_p:  ['從國中的頂桿原型，到高中導入 AI 的壓力分析——一個構想的延續。', 'From a junior-high piston prototype to AI-based pressure analysis in high school — one idea, carried forward.'],
+    tl1_when: ['國中', 'Junior high'],
+    tl1_h: ['智能健康護理床原型', 'Smart Health Care Bed prototype'],
+    tl1_p: ['於桃園市立會稽國中完成專題：床面下排列可程式控制的頂桿，局部升降推移身體，預防褥瘡。', 'Junior-high project at Taoyuan Kuai Ji Junior High School: programmable rods lift and shift the body to prevent pressure sores.'],
+    tl2_when: ['即時 QA', 'Live Q&A'],
+    tl2_h: ['提出結合 AI 的構想', 'The idea of adding AI'],
+    tl2_p: ['在報告的即時問答中，提出以 AI 觀測病人壓力狀況、自動決定活塞動作的想法。', 'In the live Q&A, the idea of using AI to monitor pressure and decide piston actions was proposed.'],
+    tl3_when: ['高中・本研究', 'High school · this study'],
+    tl3_h: ['壓力感測 ＋ 深度學習', 'Pressure sensing + deep learning'],
+    tl3_p: ['梯度下降法的應用已相當成熟，足以實現當時的願景：導入 AI 進行自動化受力分析，並控制力度上下限。', 'Gradient-descent methods are now mature enough to realize that vision: AI-driven force analysis within force limits.'],
+    tl4_when: ['展望', 'Outlook'],
+    tl4_h: ['LLM／VLM 解讀壓力圖', 'LLM / VLM reading pressure maps'],
+    tl4_p: ['以大語言模型與視覺語言模型讀取壓力分佈圖、分析後將建議回饋給使用者。', 'LLMs and VLMs read the pressure maps and feed advice back to caregivers.'],
+    goal_h: ['研究目的', 'Objective'],
+    goal_p: ['在原有「偵測壓力、驅動活塞」的概念下導入 AI，並控制力度上下限，進行自動化受力分析；藉此舒緩躺在病床上病人的微血管壓迫現象，進而降低褥瘡發生的機率。',
+             'Add AI to the original sense-pressure-drive-pistons concept, with upper and lower force limits, to perform automated force analysis — relieving capillary compression in bedridden patients and thereby lowering the incidence of pressure sores.'],
+    why_h: ['為什麼是褥瘡', 'Why pressure sores'],
+    why_p: ['長期臥床者的身體長時間壓在固定部位，微血管受壓、血流不足，組織便可能受損形成褥瘡（壓瘡）。若能即時偵測壓力分佈並主動重新分配，就能從源頭降低風險。',
+            'When a bedridden body rests on the same spots for long periods, capillaries are compressed and blood flow drops; tissue breaks down into pressure sores. Detecting the pressure map in real time and actively redistributing it reduces the risk at its source.'],
+    callout: ['國中時只能讓頂桿「照程式動」；現在深度學習能依每個人的壓力分佈，自動且客製化地決定活塞該怎麼動、動多大力。',
+              'In junior high the rods could only follow a fixed program; now deep learning decides, for each person’s pressure map, how the pistons should move and how hard — automatically and individually.'],
+
+    arch_h2: ['系統架構與研究設備', 'System architecture and equipment'],
+    arch_p:  ['以流程圖呈現每項設備在系統中的角色：床體感測與驅動、樹莓派邊緣控制、筆電訓練與分析，以及資料如何在它們之間流動並形成閉環。',
+              'A flowchart of each device’s role: sensing and actuation in the bed, edge control on the Raspberry Pi, training and analysis on the laptop — and how data flows between them to close the loop.'],
+    // flowchart nodes
+    fc_bed_t: ['床面／病人', 'Bed surface / patient'],
+    fc_bed_r: ['受壓部位被推移，壓力重新分佈', 'pressured areas shifted; pressure redistributed'],
+    fc_sen_t: ['壓力感測器陣列', 'Pressure-sensor array'],
+    fc_sen_r: ['量測各部位受力，以空床讀值為基準', 'measures force under each area (empty bed = baseline)'],
+    fc_rpi1_t: ['樹莓派 ・ 資料擷取', 'Raspberry Pi · data acquisition'],
+    fc_rpi1_r: ['讀取感測器、整理讀值、建立資料集', 'reads sensors, tidies readings, builds the dataset'],
+    fc_lap_t: ['筆記型電腦 ・ 訓練與分析', 'Laptop · training & analysis'],
+    fc_lap_r: ['以 Python 處理資料、訓練深度學習模型、繪製壓力分佈圖', 'Python: process data, train the deep-learning model, plot pressure maps'],
+    fc_sw1: ['NumPy／SciPy 前處理', 'NumPy / SciPy preprocessing'],
+    fc_sw2: ['Keras 訓練模型', 'Keras training'],
+    fc_sw3: ['Matplotlib 壓力分佈圖', 'Matplotlib pressure maps'],
+    fc_rpi2_t: ['樹莓派 ・ 模型推論', 'Raspberry Pi · inference'],
+    fc_rpi2_r: ['以訓練完成的模型分配力度，套用力度上下限', 'distributes force with the trained model, within the force limits'],
+    fc_act_t: ['電動活塞', 'Electric pistons'],
+    fc_act_r: ['安裝於可組裝式基座，依控制訊號升降、推移身體', 'in the modular base; rise and fall on command to shift the body'],
+    fc_llm_t: ['LLM／VLM（展望）', 'LLM / VLM (outlook)'],
+    fc_llm_r: ['讀取壓力分佈圖、分析後將建議回饋給照護者', 'read the pressure maps and feed advice back to caregivers'],
+    // flowchart edges & legend
+    fc_e1: ['壓力讀值', 'pressure readings'],
+    fc_e2: ['資料集：姿勢 × 壓力變化', 'dataset: posture × pressure change'],
+    fc_e3: ['訓練完成的模型', 'trained model'],
+    fc_e4: ['控制訊號（力度上下限）', 'control signal (force limits)'],
+    fc_e5: ['推移、舒緩壓迫', 'shift & relieve'],
+    fc_e6: ['受力分佈改變', 'force distribution changes'],
+    fc_e7: ['壓力分佈圖', 'pressure maps'],
+    fc_leg1: ['實線：資料／控制流', 'solid: data & control flow'],
+    fc_leg2: ['綠色：物理回饋迴路', 'green: physical feedback loop'],
+    fc_leg3: ['虛線：展望', 'dashed: outlook'],
+
+    m_h2: ['研究過程與方法', 'Research process and method'],
+    m_p:  ['三個階段：先讓模型學會看壓力分佈，再定出安全的力度範圍，最後進入臨床場域驗證。', 'Three stages: teach the model to read pressure maps, define a safe force range, then validate in a clinical setting.'],
+    m1_k: ['階段一', 'Stage 1'], m1_h: ['觀察壓力分佈，決定活塞運作模式', 'Observe pressure distribution to set piston behavior'],
+    m1_1: ['以沒有人在床上時的讀值作為壓力基準值。', 'Empty-bed readings set the pressure baseline.'],
+    m1_2: ['先不啟用活塞，請健全的志願者平躺、側躺及以各種姿勢活動，記錄運動狀況與壓力變化的關係。', 'Pistons off: healthy volunteers lie supine, on their side and in other postures while pressure changes are recorded.'],
+    m1_3: ['整理資料後，以深度學習（Deep Learning）訓練模型，決定活塞該如何分配力度。', 'Clean the data and train a deep-learning model to distribute force across the pistons.'],
+    m1_out: ['產出：能依壓力分佈輸出活塞力度的模型', 'Output: a model that maps pressure distribution to piston forces'],
+    m2_k: ['階段二', 'Stage 2'], m2_h: ['控制力度範圍', 'Control the force range'],
+    m2_1: ['請前一階段的受試者實際使用病床。', 'The same volunteers use the bed.'],
+    m2_2: ['一步步加大活塞力度，直到受試者出現不自然的感受。', 'Increase force step by step until a subject reports an unnatural sensation.'],
+    m2_3: ['取所有受試者中的最小值，作為系統的力度上限。', 'The lowest value across subjects becomes the force limit.'],
+    m2_out: ['產出：所有人都能接受的安全力度上限', 'Output: a safe force limit acceptable to everyone'],
+    m3_k: ['階段三', 'Stage 3'], m3_h: ['與醫院合作驗證', 'Validate with a hospital'],
+    m3_1: ['透過與醫院合作，收集普通病床的使用數據作為對照。', 'Collect standard-bed data from a partner hospital as the control.'],
+    m3_2: ['徵求志願病人作為實驗組，觀察褥瘡發生機率與病人的受試體驗。', 'Volunteer patients form the experimental group; track pressure-sore incidence and experience.'],
+    m3_3: ['記錄實際維持運作時是否有困難之處，作為改進依據。', 'Record operational difficulties as a basis for improvement.'],
+    m3_out: ['產出：褥瘡發生率比較、使用體驗與維運問題清單', 'Output: incidence comparison, user experience, operational issues'],
+
+    d_h2: ['討論、結論與展望', 'Discussion, conclusion and outlook'],
+    d_p:  ['自動、客製化的病床調整，以及下一步：讓模型「看懂」壓力分佈圖。', 'Automatic, individualized bed adjustment — and the next step: models that can read a pressure map.'],
+    d1_h: ['結論', 'Conclusion'],
+    d1_p: ['本研究旨在結合深度學習，自動且客製化地調整病床，以降低褥瘡發生機率、減緩病人痛苦。相較於固定程式控制，模型能依每位病人的壓力分佈與姿勢，決定活塞的動作與力度，並受力度上限保護。',
+           'This study combines deep learning with the bed to adjust it automatically and individually, lowering pressure-sore incidence and easing patient discomfort. Unlike a fixed program, the model decides piston actions and forces from each patient’s pressure map and posture, protected by the force limit.'],
+    d2_h: ['展望：LLM 與 VLM', 'Outlook: LLMs and VLMs'],
+    d2_p: ['大語言模型（LLM）與視覺語言模型（VLM）愈發成熟，可引入這些技術協助相關程式開發，並讀取系統生成的壓力分佈圖進行分析，再將相關建議回饋給使用者與照護者。',
+           'As large language models and vision-language models mature, they can assist with development and read the pressure maps the system generates, analyzing them and feeding recommendations back to users and caregivers.'],
+    r_h2: ['參考文獻', 'References'],
+    foot1: ['<b>壓力會說話：結合壓力感測與人工智慧的適應性床墊設計</b> ・ 臺北市 115 學年度 STEAM 及新科技教育學生國際見學團專題研究報告',
+            '<b>When Pressure Speaks: Designing an AI-Driven Adaptive Mattress Using Pressure Sensing</b> · Research Project Report, Taipei City STEAM & Emerging-Technology Education International Study Tour, AY 2026'],
+    foot2: ['沈千栩 Cian-syu Shen ・ 臺北市立建國高級中等學校 ・ 中華民國 115 年 10 月',
+            'Cian-syu Shen (沈千栩) · Taipei Municipal Chien Kuo High School · October 2026'],
+    title: ['壓力會說話：結合壓力感測與人工智慧的適應性床墊設計', 'When Pressure Speaks: Designing an AI-Driven Adaptive Mattress Using Pressure Sensing'],
+  };
+
+  let LANG = 0; // 0 = zh-Hant, 1 = en
+  try { if (localStorage.getItem('shcb-lang') === 'en') LANG = 1; } catch (e) {}
+  const t = key => (T[key] || [key, key])[LANG];
+  const listeners = [];
+
+  function applyLang(){
+    document.documentElement.lang = LANG ? 'en' : 'zh-Hant';
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(n => {
+      const k = n.getAttribute('data-i18n');
+      if (T[k]) n.textContent = T[k][LANG];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(n => {
+      const k = n.getAttribute('data-i18n-html');
+      if (T[k]) n.innerHTML = T[k][LANG];
+    });
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', (b.dataset.lang === 'en') === !!LANG));
+    listeners.forEach(fn => fn());
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    LANG = b.dataset.lang === 'en' ? 1 : 0;
+    try { localStorage.setItem('shcb-lang', LANG ? 'en' : 'zh'); } catch (e) {}
+    applyLang();
+  }));
+
+  // =====================================================================
+  // Interactive bed
+  // =====================================================================
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('bedSvg');
+  const $ = id => document.getElementById(id);
+
+  const BASE_Y = 250, PAD_H = 10, MATT_H = 14, CYL_TOP = 296, CYL_H = 52, N = 14;
+  const PX = Array.from({ length: N }, (_, i) => 175 + i * 50);
+  const AMP_MAX = 38;        // piston stroke at 100 % force
+  const PILLOW_H = 24;   // compressed pillow ≈ 6–7 cm
+  // Figure proportions (side view, supine), ~368 px per metre:
+  const HEAD_RX = 42, HEAD_RY = 36;                         // head 23 cm long × 20 cm deep
+  const R_TORSO = [40, 40, 38, 34, 33, 35, 38, 38];        // shoulder→hip 60 cm, depth 22→18→21 cm
+  const R_THIGH = [31, 29, 27, 25, 23];                     // 45 cm, 17→12 cm deep
+  const R_CALF  = [23, 21, 19, 17, 15];                     // 42 cm, 12→8 cm deep
+
+  // basePressure: typical supine pressure (relative %, empty bed = 0)
+  const ZONES = [
+    { id:'head',      name:['頭部','Head'],                 x0:180, x1:262, shape:'circle', cx:220, r:44, rest:'pillow', base:72,
+      tip:['後腦勺長時間貼著枕頭也會受壓，是褥瘡好發部位之一。','The back of the head presses on the pillow for long periods — a common pressure-sore site.'] },
+    { id:'shoulder',  name:['肩頸','Shoulders'],            x0:272, x1:335, yOff:-40, r:36, base:60,
+      tip:['肩胛骨突出處與床面接觸面積小、壓力集中。','The shoulder blades protrude, so pressure concentrates on a small contact area.'] },
+    { id:'upperback', name:['上背','Upper back'],           x0:335, x1:420, yOff:-40, r:38, base:46,
+      tip:['像按摩椅滾輪一樣，由下往上依序推壓背部。','Like a massage-chair roller, the pistons press the back in sequence.'] },
+    { id:'waist',     name:['腰部','Lower back'],           x0:420, x1:470, yOff:-34, r:33, base:28,
+      tip:['腰部懸空時支撐不足，局部抬起可讓腰椎放鬆。','The lower back is poorly supported when arched; a local lift relaxes the spine.'] },
+    { id:'hip',       name:['臀部（薦骨）','Hips (sacrum)'], x0:470, x1:530, yOff:-38, r:37, base:92,
+      tip:['薦骨是最常見的褥瘡部位，平躺時承受最大壓力。','The sacrum is the most common pressure-sore site, bearing the most weight when supine.'] },
+    { id:'thigh',     name:['大腿','Thighs'],               x0:530, x1:665, yOff:-27, r:26, base:44,
+      tip:['推移大腿可帶動髖關節活動，促進下肢回流。','Shifting the thighs moves the hip joints and helps blood return from the legs.'] },
+    { id:'calf',      name:['小腿','Calves'],               x0:665, x1:815, yOff:-19, r:18, base:34,
+      tip:['小腿循環不良容易水腫，波浪式推移有助回流。','Poor circulation in the calves causes swelling; wave-like motion aids venous return.'] },
+    { id:'heel',      name:['腳跟','Heels'],                x0:815, x1:855, shape:'circle', cx:836, yOff:-16, r:20, labelDy:-74, base:80,
+      tip:['腳跟皮下組織薄，是僅次於薦骨的褥瘡好發部位。','The heel has little soft tissue — second only to the sacrum as a pressure-sore site.'] },
+  ];
+  const PRESET = ['head', 'shoulder', 'hip', 'heel'];
+
+  const state = {
+    figure: true, ai: true,
+    active: new Set(), lastPicked: null,
+    force: 0.7, thr: 65, speed: 1,
+    t: 0, dx: 0,
+    lifts: new Array(N).fill(0), driven: new Array(N).fill(false),
+    load: {},            // per-zone accumulated load factor (1 = nominal)
+    pressure: {},        // per-zone current pressure %
+    pPiston: new Array(N).fill(0),
+  };
+  ZONES.forEach(z => { state.load[z.id] = 1; state.pressure[z.id] = z.base; });
+
+  function el(name, attrs, parent){
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  const f1 = v => Math.round(v * 10) / 10;
+
+  function tubePath(pts, r){
+    const n = pts.length;
+    const rad = i => Array.isArray(r) ? r[Math.min(i, r.length - 1)] : r;
+    const L = [], R = [];
+    for (let i = 0; i < n; i++){
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n - 1, i + 1)];
+      let dx = p1.x - p0.x, dy = p1.y - p0.y;
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const nx = -dy, ny = dx, ri = rad(i);
+      L.push({ x: pts[i].x + nx * ri, y: pts[i].y + ny * ri });
+      R.push({ x: pts[i].x - nx * ri, y: pts[i].y - ny * ri });
+    }
+    const r0 = rad(0), r1 = rad(n - 1);
+    let d = `M${f1(L[0].x)} ${f1(L[0].y)}`;
+    for (let i = 1; i < n; i++) d += ` L${f1(L[i].x)} ${f1(L[i].y)}`;
+    d += ` A${r1} ${r1} 0 0 0 ${f1(R[n-1].x)} ${f1(R[n-1].y)}`;
+    for (let i = n - 2; i >= 0; i--) d += ` L${f1(R[i].x)} ${f1(R[i].y)}`;
+    d += ` A${r0} ${r0} 0 0 0 ${f1(L[0].x)} ${f1(L[0].y)} Z`;
+    return d;
+  }
+
+  function h(x){
+    const L = state.lifts;
+    if (x <= PX[0]) return L[0];
+    if (x >= PX[N-1]) return L[N-1];
+    const f = (x - PX[0]) / 50, i = Math.min(N - 2, Math.floor(f)), u = f - i, s = u * u * (3 - 2 * u);
+    return L[i] * (1 - s) + L[i+1] * s;
+  }
+  const SENSOR_H = 5;                                   // sensor mat on top of the mattress
+  const surf = x => BASE_Y - h(x) - MATT_H - SENSOR_H;  // body rests on the sensor mat
+  function sample(x0, x1, yOff, n){
+    const pts = [];
+    for (let k = 0; k < n; k++){ const x = x0 + (x1 - x0) * k / (n - 1) + state.dx; pts.push({ x, y: surf(x) + yOff }); }
+    return pts;
+  }
+  function sampleR(x0, x1, radii){
+    const n = radii.length, pts = [];
+    for (let k = 0; k < n; k++){ const x = x0 + (x1 - x0) * k / (n - 1) + state.dx; pts.push({ x, y: surf(x) - radii[k] }); }
+    return pts;
+  }
+
+  // ---------- pistons, slats, sensors ----------
+  const gP = $('gPistons'), gS = $('gSlats'), gSen = $('gSensors');
+  const pistons = PX.map(px => ({
+    px,
+    cyl:  el('rect', { x: px - 9, y: CYL_TOP, width: 18, height: CYL_H, rx: 3, fill: '#fff', stroke: '#1D4ED8', 'stroke-width': 2.5 }, gP),
+    rod:  el('line', { x1: px, y1: CYL_TOP, x2: px, y2: BASE_Y + PAD_H, stroke: '#1D4ED8', 'stroke-width': 5, 'stroke-linecap': 'round' }, gP),
+    rod2: el('line', { x1: px, y1: CYL_TOP, x2: px, y2: BASE_Y + PAD_H, stroke: '#fff', 'stroke-width': 1.5 }, gP),
+    led:  el('circle', { cx: px, cy: CYL_TOP + CYL_H - 10, r: 3, fill: '#CBD5E1' }, gP),
+    slat: el('rect', { x: px - 18, y: BASE_Y, width: 36, height: PAD_H, rx: 3, fill: '#fff', stroke: '#1D4ED8', 'stroke-width': 2.5 }, gS),
+    sensor: el('rect', { x: px - 17, y: BASE_Y - MATT_H - SENSOR_H, width: 34, height: SENSOR_H, rx: 2, fill: '#93C5FD', stroke: 'none' }, gSen),
+  }));
+  // continuous mattress, pushed up locally by the pads
+  const mattress = el('path', { fill: '#fff', stroke: '#1D4ED8', 'stroke-width': 3, 'stroke-linejoin': 'round' }, $('gMattress'));
+  function mattressPath(){
+    const X0 = 140, X1 = 860, r = MATT_H / 2;
+    let d = '';
+    for (let x = X0; x <= X1; x += 10) d += (d ? ' L' : 'M') + x + ' ' + f1(BASE_Y - h(x) - MATT_H);
+    d += ` A${r} ${r} 0 0 1 ${X1} ${f1(BASE_Y - h(X1))}`;
+    for (let x = X1; x >= X0; x -= 10) d += ` L${x} ${f1(BASE_Y - h(x))}`;
+    d += ` A${r} ${r} 0 0 1 ${X0} ${f1(BASE_Y - h(X0) - MATT_H)} Z`;
+    return d;
+  }
+
+  // ---------- body ----------
+  const gB = $('gBody');
+  const bodyStroke = { fill: '#fff', stroke: '#3B82F6', 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+  const pillow = el('path', { fill: '#fff', stroke: '#1D4ED8', 'stroke-width': 2.4 }, gB);
+  const body = {
+    thigh: el('path', bodyStroke, gB), calf: el('path', bodyStroke, gB), foot: el('path', bodyStroke, gB),
+    neck: el('path', bodyStroke, gB), torso: el('path', bodyStroke, gB),
+    head: el('ellipse', Object.assign({ rx: HEAD_RX, ry: HEAD_RY }, bodyStroke), gB),
+    upperArm: el('path', bodyStroke, gB), foreArm: el('path', bodyStroke, gB), hand: el('path', bodyStroke, gB),
+  };
+
+  // ---------- zone layers ----------
+  const gGB = $('gGlowBack'), gL = $('gLabels'), gH = $('gHits');
+  const zoneEls = {};
+  ZONES.forEach(z => {
+    const tag = z.shape === 'circle' ? 'circle' : 'path';
+    const back  = el(tag, { fill: '#22C55E', opacity: 0 }, gGB);
+    const label = el('text', { opacity: 0 }, gL);
+    const hit = el(tag, { class: 'hit' }, gH);
+    const title = el('title', {}, hit);
+    hit.addEventListener('click', () => { if (!state.ai) toggleZone(z.id); });
+    zoneEls[z.id] = { back, label, hit, title };
+  });
+  function zoneGeom(z){
+    if (z.shape === 'circle'){
+      const cx = z.cx + state.dx;
+      const cy = z.rest === 'pillow' ? surf(cx) - PILLOW_H - HEAD_RY : surf(cx) + z.yOff;
+      return { circle: true, cx, cy, r: z.r, top: cy - z.r, mid: cx };
+    }
+    const pts = sample(z.x0, z.x1, z.yOff, 6);
+    return { circle: false, pts, r: z.r, top: Math.min(...pts.map(p => p.y)) - z.r, mid: (z.x0 + z.x1) / 2 + state.dx };
+  }
+  const zonePistons = {};
+  ZONES.forEach(z => { zonePistons[z.id] = PX.map((px, i) => (px >= z.x0 - 15 && px <= z.x1 + 15) ? i : -1).filter(i => i >= 0); });
+
+  // ---------- readouts ----------
+  function makeCells(container){
+    return PX.map((_, i) => {
+      const c = document.createElement('div'); c.className = 'cell';
+      c.innerHTML = `<div class="bar"><b></b></div><span>${i + 1}</span>`;
+      container.appendChild(c);
+      return { c, bar: c.querySelector('b') };
+    });
+  }
+  const cellsP = makeCells($('readoutP')), cellsS = makeCells($('readoutS'));
+  const thrLine = $('thrLine'), thrLabel = $('thrLabel');
+
+  // ---------- controls ----------
+  const chipsWrap = $('zoneChips'), chips = {};
+  ZONES.forEach(z => {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button';
+    b.addEventListener('click', () => toggleZone(z.id));
+    chipsWrap.appendChild(b); chips[z.id] = b;
+  });
+  $('presetBtn').addEventListener('click', () => { state.active = new Set(PRESET); state.lastPicked = 'hip'; syncControls(); });
+  $('clearBtn').addEventListener('click', () => { state.active.clear(); state.lastPicked = null; syncControls(); });
+  $('toggleFigure').addEventListener('change', e => { state.figure = e.target.checked; syncControls(); });
+  $('toggleAI').addEventListener('change', e => { state.ai = e.target.checked; if (state.ai){ state.active.clear(); state.lastPicked = null; } syncControls(); });
+  $('force').addEventListener('input', e => { state.force = +e.target.value / 100; $('forceOut').textContent = e.target.value + '%'; syncControls(); });
+  $('thr').addEventListener('input', e => { state.thr = +e.target.value; $('thrOut').textContent = e.target.value + '%'; syncControls(); });
+  $('speed').addEventListener('input', e => { state.speed = +e.target.value; $('speedOut').textContent = state.speed.toFixed(1) + '×'; });
+
+  function toggleZone(id){
+    if (state.ai) return;
+    if (state.active.has(id)){ state.active.delete(id); if (state.lastPicked === id) state.lastPicked = null; }
+    else { state.active.add(id); state.lastPicked = id; }
+    syncControls();
+  }
+
+  const S = {
+    idle_manual: ['請點選人形上的部位，或使用上方按鈕選取循環不良的位置。', 'Click a body part on the figure, or use the buttons above to select areas of poor circulation.'],
+    idle_manual_tip: ['也可以按「常見壓瘡好發部位」一次選取後腦、肩胛、薦骨與腳跟。', 'Or press “Common pressure-sore sites” to select the occiput, shoulder blades, sacrum and heels at once.'],
+    idle_nofig: ['示意人形已隱藏：感測器讀值回到空床基準值（0%），AI 沒有偵測到受壓部位。', 'Figure hidden: sensor readings return to the empty-bed baseline (0%), so the AI detects no pressured areas.'],
+    idle_nofig_tip: ['這就是階段一的「壓力基準值」。開啟人形後再觀察。', 'This is the Stage 1 pressure baseline. Turn the figure on to continue.'],
+    ai_scan: ['AI 掃描中：目前沒有部位超過閾值 {thr}%，活塞待命。', 'AI scanning: no area exceeds the {thr}% threshold; pistons on standby.'],
+    ai_scan_tip: ['受壓部位的讀值會隨時間緩慢上升，超過閾值後系統會自動介入。', 'Readings under pressured areas rise slowly over time; the system intervenes once they cross the threshold.'],
+    ai_on: ['AI 判斷：<b>{zones}</b> 超過閾值 {thr}%，驅動 <b>{n}</b> 支活塞，力度上限 <b>{force}%</b>。', 'AI decision: <b>{zones}</b> exceed the {thr}% threshold → driving <b>{n}</b> pistons at a force limit of <b>{force}%</b>.'],
+    ai_on_tip: ['讀值降至閾值以下後自動停止，再轉向下一個受壓部位。', 'Stops automatically once readings fall below the threshold, then moves to the next area.'],
+    man_on: ['已選取：<b>{zones}</b>。對應的 <b>{n}</b> 支活塞依序升降（力度上限 {force}%），床面隨之起伏，身體被局部抬起並緩慢挪移。', 'Selected: <b>{zones}</b>. The <b>{n}</b> pistons beneath rise and fall in sequence (force limit {force}%); the surface follows and the body is lifted locally and slowly shifted.'],
+    man_nofig: ['已選取：<b>{zones}</b>，活塞正在動作；開啟示意人形可看到身體如何被抬起與挪移。', 'Selected: <b>{zones}</b>; pistons are moving. Turn the figure on to see how the body is lifted and shifted.'],
+  };
+  const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+  let lastStatusKey = '';
+  function syncControls(force){
+    ZONES.forEach(z => {
+      const b = chips[z.id];
+      b.textContent = z.name[LANG];
+      b.classList.toggle('active', state.active.has(z.id));
+      b.disabled = state.ai;
+      zoneEls[z.id].title.textContent = (LANG ? 'Select: ' : '點選：') + z.name[LANG];
+      zoneEls[z.id].hit.classList.toggle('locked', state.ai);
+    });
+    $('presetBtn').disabled = state.ai; $('clearBtn').disabled = state.ai;
+    const show = state.figure ? '' : 'none';
+    [gB, gGB, gL, gH].forEach(g => g.style.display = show);
+    thrLine.style.bottom = (15.5 + state.thr * 0.37) + 'px';   // label 10px + gap 4px + border 1.5px, bar inner height 37px
+    thrLabel.textContent = `${t('thr_label')} ${state.thr}%`;
+
+    const st = $('status');
+    const names = ZONES.filter(z => state.active.has(z.id)).map(z => z.name[LANG]).join(LANG ? ', ' : '、');
+    const n = state.driven.filter(Boolean).length;
+    const o = { zones: names, n, thr: state.thr, force: Math.round(state.force * 100) };
+    let html, on = state.active.size > 0, key;
+    if (!state.figure && state.ai){ html = S.idle_nofig[LANG] + `<span class="tip">${S.idle_nofig_tip[LANG]}</span>`; on = false; key = 'nofig'; }
+    else if (state.ai && !on){ html = fmt(S.ai_scan[LANG], o) + `<span class="tip">${S.ai_scan_tip[LANG]}</span>`; key = 'scan' + state.thr; }
+    else if (state.ai){ html = fmt(S.ai_on[LANG], o) + `<span class="tip">${S.ai_on_tip[LANG]}</span>`; key = 'ai' + names + n + o.force + state.thr; }
+    else if (!on){ html = S.idle_manual[LANG] + `<span class="tip">${S.idle_manual_tip[LANG]}</span>`; key = 'idle'; }
+    else if (!state.figure){ html = fmt(S.man_nofig[LANG], o); key = 'mnf' + names; }
+    else {
+      const tz = ZONES.find(z => z.id === state.lastPicked) || ZONES.find(z => state.active.has(z.id));
+      html = fmt(S.man_on[LANG], o) + (tz ? `<span class="tip">${tz.tip[LANG]}</span>` : ''); key = 'man' + names + n + o.force;
+    }
+    key += LANG;
+    if (force || key !== lastStatusKey){ lastStatusKey = key; st.className = 'status' + (on ? ' on' : ''); st.innerHTML = html; }
+  }
+  listeners.push(() => syncControls(true));
+
+  // ---------- simulation ----------
+  function updatePressure(dt){
+    // accumulated load rises slowly when untreated, falls when treated; zero when no body
+    ZONES.forEach(z => {
+      const treated = state.active.has(z.id);
+      let L = state.load[z.id];
+      if (treated) L += (0.45 - L) * Math.min(1, dt * 0.55);
+      else L += (1.25 - L) * Math.min(1, dt * 0.07);
+      state.load[z.id] = L;
+      const target = state.figure ? z.base * L : 0;
+      state.pressure[z.id] += (target - state.pressure[z.id]) * Math.min(1, dt * 3);
+    });
+    // AI: flag zones above threshold, release below 70 % of threshold (hysteresis)
+    if (state.ai){
+      let changed = false;
+      ZONES.forEach(z => {
+        const p = state.pressure[z.id];
+        if (!state.active.has(z.id) && p > state.thr && state.figure){ state.active.add(z.id); state.lastPicked = z.id; changed = true; }
+        else if (state.active.has(z.id) && (p < state.thr * 0.7 || !state.figure)){ state.active.delete(z.id); changed = true; }
+      });
+      if (changed) syncControls();
+    }
+    // per-piston reading (max of covering zones, with slight sensor jitter)
+    for (let i = 0; i < N; i++){
+      let v = 0;
+      ZONES.forEach(z => { if (zonePistons[z.id].includes(i)) v = Math.max(v, state.pressure[z.id]); });
+      if (state.figure) v += Math.sin(state.t * 7 + i * 1.7) * 1.5;
+      state.pPiston[i] += (Math.max(0, v) - state.pPiston[i]) * Math.min(1, dt * 6);
+    }
+  }
+
+  function computeTargets(){
+    const raw = new Array(N).fill(0), drv = new Array(N).fill(false);
+    const amp = AMP_MAX * state.force;
+    state.active.forEach(id => {
+      const z = ZONES.find(z => z.id === id);
+      const lo = z.x0 - 15 + state.dx, hi = z.x1 + 15 + state.dx;
+      PX.forEach((px, i) => {
+        if (px >= lo && px <= hi){
+          drv[i] = true;
+          raw[i] = Math.max(raw[i], amp * (0.5 + 0.5 * Math.sin(state.t * 2.4 - i * 0.95)));
+        }
+      });
+    });
+    const out = raw.slice();
+    for (let i = 0; i < N; i++) if (!drv[i]){
+      const nb = Math.max(i > 0 ? raw[i-1] : 0, i < N - 1 ? raw[i+1] : 0);
+      out[i] = Math.max(out[i], nb * 0.45);
+    }
+    return { tg: out, drv };
+  }
+
+  let lastCount = -1;
+  function render(){
+    for (let i = 0; i < N; i++){
+      const p = pistons[i], lift = state.lifts[i], slatY = BASE_Y - lift;
+      p.slat.setAttribute('y', f1(slatY));
+      p.sensor.setAttribute('y', f1(slatY - MATT_H - SENSOR_H));
+      p.rod.setAttribute('y2', f1(slatY + PAD_H)); p.rod2.setAttribute('y2', f1(slatY + PAD_H));
+      p.led.setAttribute('fill', state.driven[i] ? '#22C55E' : '#CBD5E1');
+      const pr = Math.max(0, Math.min(100, state.pPiston[i]));
+      p.sensor.setAttribute('fill', pr > state.thr && state.figure ? '#22C55E' : (pr > 40 ? '#3B82F6' : '#93C5FD'));
+      cellsP[i].bar.style.height = pr + '%';
+      cellsP[i].bar.style.opacity = (0.35 + 0.65 * pr / 100).toFixed(2);
+      cellsP[i].c.classList.toggle('hot', pr > state.thr && state.figure);
+      cellsS[i].bar.style.height = Math.max(0, Math.min(100, lift / AMP_MAX * 100)) + '%';
+      cellsS[i].c.classList.toggle('on', state.driven[i]);
+    }
+    mattress.setAttribute('d', mattressPath());
+    if (!state.figure) return;
+    const dx = state.dx;
+    pillow.setAttribute('d', tubePath(sample(165, 285, -PILLOW_H / 2, 4), PILLOW_H / 2));
+    // head (crown at x≈178, chin at ≈262) resting on the pillow
+    const hx = 220 + dx, hy = surf(hx) - PILLOW_H - HEAD_RY;
+    body.head.setAttribute('cx', f1(hx)); body.head.setAttribute('cy', f1(hy));
+    // neck: from under the chin to the shoulders (mostly hidden behind head and torso)
+    body.neck.setAttribute('d', tubePath([{ x: hx + 30, y: hy + 8 }, { x: 292 + dx, y: surf(292 + dx) - 44 }], 17));
+    // torso 280→500 (60 cm), thigh 500→665 (45 cm), calf 665→820 (42 cm)
+    body.torso.setAttribute('d', tubePath(sampleR(280, 500, R_TORSO), R_TORSO));
+    body.thigh.setAttribute('d', tubePath(sampleR(496, 665, R_THIGH), R_THIGH));
+    body.calf.setAttribute('d', tubePath(sampleR(661, 820, R_CALF), R_CALF));
+    // foot (26 cm) pointing up, heel on the surface
+    const fx = 834 + dx, fy = surf(fx);
+    body.foot.setAttribute('d', tubePath([{ x: fx - 4, y: fy - 15 }, { x: fx + 6, y: fy - 50 }, { x: fx + 12, y: fy - 90 }], [15, 13, 11]));
+    // arm lying along the side: upper arm 32 cm, forearm 26 cm, hand 19 cm on the thigh
+    body.upperArm.setAttribute('d', tubePath([{ x: 300 + dx, y: surf(300 + dx) - 46 }, { x: 360 + dx, y: surf(360 + dx) - 44 }, { x: 418 + dx, y: surf(418 + dx) - 40 }], [14, 13, 12]));
+    body.foreArm.setAttribute('d', tubePath([{ x: 418 + dx, y: surf(418 + dx) - 40 }, { x: 460 + dx, y: surf(460 + dx) - 38 }, { x: 512 + dx, y: surf(512 + dx) - 36 }], [11.5, 11, 10.5]));
+    body.hand.setAttribute('d', tubePath([{ x: 512 + dx, y: surf(512 + dx) - 36 }, { x: 545 + dx, y: surf(545 + dx) - 36 }, { x: 580 + dx, y: surf(580 + dx) - 36 }], [9.5, 8.5, 6]));
+
+    const pulse = 0.7 + 0.25 * Math.sin(state.t * 3.2);
+    ZONES.forEach(z => {
+      const g = zoneGeom(z), e = zoneEls[z.id], on = state.active.has(z.id);
+      if (g.circle){
+        [e.back, e.hit].forEach(n => { n.setAttribute('cx', f1(g.cx)); n.setAttribute('cy', f1(g.cy)); });
+        e.back.setAttribute('r', g.r + 10); e.hit.setAttribute('r', g.r + 6);
+      } else {
+        e.back.setAttribute('d', tubePath(g.pts, g.r + 10)); e.hit.setAttribute('d', tubePath(g.pts, g.r + 6));
+      }
+      e.back.setAttribute('opacity', on ? f1(pulse) : 0);
+      e.label.setAttribute('opacity', on ? 1 : 0);
+      e.label.textContent = z.name[LANG] + (on ? ` ${Math.round(state.pressure[z.id])}%` : '');
+      e.label.setAttribute('x', f1(g.mid)); e.label.setAttribute('y', f1(g.top - 12 + (z.labelDy || 0)));
+    });
+    const count = state.driven.filter(Boolean).length;
+    if (count !== lastCount){ lastCount = count; if (state.active.size) syncControls(); }
+  }
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    state.t += dt * state.speed;
+    updatePressure(dt * state.speed);
+    const any = state.active.size > 0;
+    const dxT = any ? 9 * Math.sin(state.t * 1.1) : 0;
+    state.dx += (dxT - state.dx) * Math.min(1, dt * 3.5);
+    const { tg, drv } = computeTargets();
+    for (let i = 0; i < N; i++) state.lifts[i] += (tg[i] - state.lifts[i]) * Math.min(1, dt * 6);
+    state.driven = drv;
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- hero illustration: a hand presses, sensors detect, pistons push back ----------
+  (function hero(){
+    const g = document.getElementById('heroCyl');
+    const mk = (n, a, parent) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || g).appendChild(e); return e; };
+    const xs = [100, 150, 200, 250, 300, 350, 400];
+    const under = [false, false, true, true, true, false, false];   // pistons beneath the palm
+    const REST_TOP = 180, LIFT = 14, HOVER = 30;
+
+    // pistons
+    const pis = xs.map(x => ({
+      x,
+      cyl:  mk('rect', { x: x - 7, y: 196, width: 14, height: 32, rx: 2.5, fill: '#fff' }),
+      rod:  mk('line', { x1: x, y1: 196, x2: x, y2: REST_TOP + 14, 'stroke-width': 4 }),
+      slat: mk('rect', { x: x - 21, y: REST_TOP, width: 42, height: 14, rx: 4, fill: '#fff' }),
+      sen:  mk('rect', { x: x - 15, y: REST_TOP - 5, width: 30, height: 5, rx: 2, fill: '#93C5FD', stroke: 'none' }),
+      led:  mk('circle', { cx: x, cy: 221, r: 2.2, fill: '#CBD5E1', stroke: 'none' }),
+    }));
+
+    // reaction-force arrows (green, between the driven pistons)
+    const upArrows = [225, 275].map(x => {
+      const grp = mk('g', { stroke: '#16A34A', 'stroke-width': 2.5, opacity: 0 });
+      return { grp, shaft: mk('line', { x1: x, y1: 224, x2: x, y2: 190 }, grp), head: mk('path', { d: '', fill: 'none' }, grp), x };
+    });
+
+    // hand (palm flat on the surface, fingers pointing to the head side, forearm entering from the top right)
+    const hand = mk('g', { stroke: '#3B82F6', 'stroke-width': 2.4 });
+    const forearm = mk('path', { fill: '#fff' }, hand);
+    const palm    = mk('path', { fill: '#fff' }, hand);   // palm + fingers as one tapered shape
+    const knuckle = mk('path', { fill: 'none', 'stroke-width': 1.6, opacity: .7 }, hand);
+    // applied-force arrow (blue, onto the back of the hand)
+    const down = mk('g', { stroke: '#1D4ED8', 'stroke-width': 2.5 });
+    const dShaft = mk('line', { x1: 252, y1: 96, x2: 252, y2: 140 }, down);
+    const dHead  = mk('path', { d: '', fill: 'none' }, down);
+
+    function layout(hover, lift, pressed, pulse){
+      const top = REST_TOP - lift;
+      pis.forEach((p, i) => {
+        const l = under[i] ? lift : (under[i + 1] || under[i - 1]) ? lift * 0.3 : 0;
+        const t = REST_TOP - l;
+        p.slat.setAttribute('y', t); p.sen.setAttribute('y', t - 5); p.rod.setAttribute('y2', t + 14);
+        p.sen.setAttribute('fill', under[i] && pressed ? '#22C55E' : '#93C5FD');
+        p.led.setAttribute('fill', under[i] && lift > 1 ? '#22C55E' : '#CBD5E1');
+      });
+      const base = top - 5 - hover;              // underside of the palm
+      palm.setAttribute('d', tubePath([{ x: 292, y: base - 10 }, { x: 250, y: base - 10 }, { x: 214, y: base - 9 }, { x: 190, y: base - 7.5 }, { x: 168, y: base - 6.5 }], [10, 10, 9, 7.5, 6.5]));
+      knuckle.setAttribute('d', `M${214} ${base - 18} q6 -3 12 0`);
+      forearm.setAttribute('d', tubePath([{ x: 286, y: base - 12 }, { x: 330, y: base - 68 }, { x: 392, y: base - 160 }], [12, 13, 14]));
+      // force arrows
+      const y2 = base - 22;
+      dShaft.setAttribute('y1', y2 - 44); dShaft.setAttribute('y2', y2);
+      dHead.setAttribute('d', `M${252 - 6} ${y2 - 8} L252 ${y2} L${252 + 6} ${y2 - 8}`);
+      down.setAttribute('opacity', pressed ? 1 : 0.35);
+      upArrows.forEach(a => {
+        const tip = top + 14 + 3;                 // just under the lifted slats
+        a.shaft.setAttribute('y2', tip + 6 - pulse * 3);
+        a.head.setAttribute('d', `M${a.x - 6} ${tip + 8 - pulse * 3} L${a.x} ${tip - pulse * 3} L${a.x + 6} ${tip + 8 - pulse * 3}`);
+        a.grp.setAttribute('opacity', Math.min(1, lift / LIFT));
+      });
+      const s3 = document.getElementById('heroS3'); if (s3) s3.setAttribute('opacity', 0.35 + 0.65 * Math.min(1, lift / LIFT));
+      const s2 = document.getElementById('heroS2'); if (s2) s2.setAttribute('opacity', pressed ? 1 : 0.35);
+    }
+
+    const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced){ layout(0, LIFT, true, 0.5); return; }
+    const CYCLE = 5;
+    let t0 = performance.now();
+    (function loop(now){
+      const p = ((now - t0) / 1000 % CYCLE) / CYCLE;
+      const hover = HOVER * (1 - ease(p / 0.18)) + HOVER * ease((p - 0.84) / 0.16) * (p > 0.84 ? 1 : 0);
+      const pressed = p > 0.17 && p < 0.86;
+      const lift = LIFT * (ease((p - 0.3) / 0.18) - ease((p - 0.74) / 0.1));
+      const pulse = 0.5 + 0.5 * Math.sin(now / 180);
+      layout(hover, lift, pressed, pulse);
+      requestAnimationFrame(loop);
+    })(t0);
+  })();
+
+  // ---------- system-architecture flowchart ----------
+  (function flowchart(){
+    const svgF = document.getElementById('flowSvg');
+    if (!svgF) return;
+    const BLUE = '#1D4ED8', BLUE9 = '#172554', BLUE3 = '#93C5FD', BLUE1 = '#DBEAFE', BLUE0 = '#EFF6FF';
+    const GREEN = '#16A34A', GREEN1 = '#DCFCE7', MUTED = '#475569';
+    const mk = (n, a, parent) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || svgF).appendChild(e); return e; };
+    const txt = (x, y, str, a, parent) => { const e = mk('text', Object.assign({ x, y }, a), parent); e.textContent = str; return e; };
+
+    // crude wrapping: CJK by character count, Latin by words
+    function wrap(str, maxZh, maxEn){
+      const cjk = /[　-鿿＀-￯]/.test(str);
+      if (cjk){
+        // break preferably after punctuation, never before it (kinsoku)
+        const PUNCT = '、，：；。）」', out = []; let rest = str;
+        while (rest.length > maxZh){
+          let cut = maxZh;
+          for (let i = maxZh; i > Math.floor(maxZh * 0.55); i--) if (PUNCT.includes(rest[i - 1])){ cut = i; break; }
+          if (cut === maxZh && PUNCT.includes(rest[maxZh])) cut = maxZh + 1;
+          out.push(rest.slice(0, cut)); rest = rest.slice(cut);
+        }
+        if (rest) out.push(rest);
+        return out;
+      }
+      const words = str.split(' '), out = []; let line = '';
+      words.forEach(w => { if ((line + ' ' + w).trim().length > maxEn && line){ out.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+      if (line) out.push(line);
+      return out;
+    }
+    function lines(x, y, str, size, fill, anchor, maxZh, maxEn, weight, parent){
+      const ls = wrap(str, maxZh, maxEn);
+      const t = mk('text', { x, y, 'font-size': size, fill, 'text-anchor': anchor || 'start', 'font-weight': weight || 400 }, parent);
+      ls.forEach((l, i) => { const ts = mk('tspan', { x, dy: i ? size * 1.35 : 0 }, t); ts.textContent = l; });
+      return ls.length;
+    }
+    function node(x, y, w, h, num, titleKey, roleKey, opts){
+      opts = opts || {};
+      mk('rect', { x, y, width: w, height: h, rx: 12, fill: opts.fill || '#fff', stroke: opts.stroke || BLUE, 'stroke-width': 2.5, 'stroke-dasharray': opts.dashed ? '7 5' : 'none' });
+      if (num){
+        mk('circle', { cx: x + 26, cy: y + 26, r: 12, fill: opts.numFill || BLUE });
+        txt(x + 26, y + 30.5, num, { 'font-size': 12.5, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' });
+      }
+      const cx = x + w / 2, usable = w - 100;   // keep clear of the corner badge
+      txt(cx, y + 33, t(titleKey), { 'font-size': 16, 'font-weight': 700, fill: opts.titleFill || BLUE9, 'text-anchor': 'middle' });
+      if (roleKey) lines(cx, y + 54, t(roleKey), 12.5, MUTED, 'middle', Math.floor(usable / 13), Math.floor(usable / 6.4));
+    }
+    function chip(x, y, w, h, key, green){
+      mk('rect', { x, y, width: w, height: h, rx: 7, fill: green ? GREEN1 : BLUE0, stroke: green ? GREEN : BLUE3, 'stroke-width': 1.5 });
+      txt(x + w / 2, y + h / 2 + 4.5, t(key), { 'font-size': 12.5, 'font-weight': 500, fill: green ? '#14532D' : BLUE9, 'text-anchor': 'middle' });
+    }
+    function edge(d, color, label, lx, ly, anchor, dashed, rotate, size){
+      mk('path', { d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-dasharray': dashed ? '6 5' : 'none', 'marker-end': color === GREEN ? 'url(#fcArrowG)' : 'url(#fcArrowB)' });
+      if (label){
+        const a = { 'font-size': size || 12.5, 'font-weight': 600, fill: color === GREEN ? '#15803D' : BLUE };
+        if (anchor) a['text-anchor'] = anchor;
+        if (rotate) a.transform = `rotate(-90 ${lx} ${ly})`;
+        txt(lx, ly, label, a);
+      }
+    }
+
+    const estW = str => { let w = 0; for (const ch of str) w += /[　-鿿＀-￯]/.test(ch) ? 12.5 : 6.9; return w; };
+    function chipRow(cx, y, keys, greenIdx){
+      const ws = keys.map(k => estW(t(k)) + 26);
+      let x = cx - (ws.reduce((a, b) => a + b, 0) + 10 * (ws.length - 1)) / 2;
+      keys.forEach((k, i) => { chip(x, y, ws[i], 28, k, i === greenIdx); x += ws[i] + 10; });
+    }
+
+    function draw(){
+      while (svgF.firstChild) svgF.removeChild(svgF.firstChild);
+      const defs = mk('defs', {});
+      [['fcArrowB', BLUE], ['fcArrowG', GREEN]].forEach(([id, c]) => {
+        const m = mk('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+        mk('path', { d: 'M0 0L10 5L0 10z', fill: c }, m);
+      });
+
+      const X = 120, W = 760, CX = X + W / 2, H = 76, GAP = 50;
+      let y = 40;
+      const ys = {};
+      const place = (key, h) => { ys[key] = { y, h }; y += h + GAP; };
+      place('bed', H); place('sen', H); place('rpi1', H); place('lap', 112); place('rpi2', H); place('act', H); place('llm', 68);
+
+      node(X, ys.bed.y, W, H, '1', 'fc_bed_t', 'fc_bed_r');
+      node(X, ys.sen.y, W, H, '2', 'fc_sen_t', 'fc_sen_r');
+      node(X, ys.rpi1.y, W, H, '3', 'fc_rpi1_t', 'fc_rpi1_r');
+      node(X, ys.lap.y, W, 112, '4', 'fc_lap_t', 'fc_lap_r');
+      chipRow(CX, ys.lap.y + 72, ['fc_sw1', 'fc_sw2', 'fc_sw3'], 1);
+      node(X, ys.rpi2.y, W, H, '5', 'fc_rpi2_t', 'fc_rpi2_r');
+      node(X, ys.act.y, W, H, '6', 'fc_act_t', 'fc_act_r');
+      node(X, ys.llm.y, W, 68, null, 'fc_llm_t', 'fc_llm_r', { dashed: true, stroke: BLUE3, titleFill: BLUE });
+
+      // vertical edges between consecutive nodes
+      const between = (a, b, color, key) => {
+        const y1 = ys[a].y + ys[a].h, y2 = ys[b].y;
+        edge(`M${CX} ${y1}V${y2 - 2}`, color, t(key), CX + 14, (y1 + y2) / 2 + 4, 'start');
+      };
+      between('bed', 'sen', GREEN, 'fc_e6');
+      between('sen', 'rpi1', BLUE, 'fc_e1');
+      between('rpi1', 'lap', BLUE, 'fc_e2');
+      between('lap', 'rpi2', BLUE, 'fc_e3');
+      between('rpi2', 'act', BLUE, 'fc_e4');
+
+      // physical feedback loop: pistons → bed surface, along the left margin
+      const actMid = ys.act.y + H / 2, bedMid = ys.bed.y + H / 2;
+      edge(`M${X} ${actMid}H60V${bedMid}H${X - 2}`, GREEN, t('fc_e5'), 48, (actMid + bedMid) / 2, 'middle', false, true);
+
+      // outlook: pressure maps from the laptop → LLM/VLM, along the right margin (dashed)
+      const lapMid = ys.lap.y + 56, llmMid = ys.llm.y + 34;
+      edge(`M${X + W} ${lapMid}H940V${llmMid}H${X + W + 2}`, BLUE, t('fc_e7'), 952, (lapMid + llmMid) / 2, 'middle', true, true);
+
+      // legend (and fit the viewBox to the content)
+      const ly = y + 6;
+      svgF.setAttribute('viewBox', `0 0 1000 ${ly + 26}`);
+      let lx = X;
+      [['fc_leg1', BLUE, false], ['fc_leg2', GREEN, false], ['fc_leg3', BLUE, true]].forEach(([k, c, dashed]) => {
+        mk('path', { d: `M${lx} ${ly}H${lx + 30}`, stroke: c, 'stroke-width': 2.5, 'stroke-dasharray': dashed ? '6 5' : 'none' });
+        txt(lx + 38, ly + 4, t(k), { 'font-size': 12, fill: MUTED });
+        lx += 38 + estW(t(k)) * 0.96 + 36;
+      });
+    }
+    listeners.push(draw);
+    draw();
+  })();
+
+  // ---------- boot ----------
+  applyLang();
+  syncControls(true);
+  render();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
